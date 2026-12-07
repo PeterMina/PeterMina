@@ -34,7 +34,10 @@ I build software from end to end: the database, the API, the web app and the pho
 
 ### in numbers
 
-<img src="https://raw.githubusercontent.com/PeterMina/PeterMina/output/stats.svg" width="100%" alt="My contribution numbers" />
+<p align="center">
+  <img src="https://raw.githubusercontent.com/PeterMina/PeterMina/output/stats-total.svg" width="400" alt="My contributions in the last 12 months" />
+  <img src="https://raw.githubusercontent.com/PeterMina/PeterMina/output/stats-streaks.svg" width="400" alt="My streaks, best day and active days" />
+</p>
 
 <img src="https://raw.githubusercontent.com/PeterMina/PeterMina/output/city.svg" width="100%" alt="My contributions drawn as a 3D city, one building per day" />
 
