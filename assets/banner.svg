@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="1200" height="300" role="img" aria-labelledby="t">
+  <title id="t">peter mina: code, volleyball, calisthenics, football, ideas</title>
+  <style>
+    text { font-family: 'Avenir Next', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif; }
+    .in { animation: in .9s cubic-bezier(.2,.8,.2,1) both; }
+    .in2 { animation-delay: .25s; }
+    .in3 { animation-delay: .45s; }
+    @keyframes in { from { opacity: 0; transform: translateX(-14px); } to { opacity: 1; transform: none; } }
+    .arch { stroke-dasharray: 300; stroke-dashoffset: 300; animation: draw 1.4s .6s cubic-bezier(.6,0,.2,1) forwards; }
+    @keyframes draw { to { stroke-dashoffset: 0; } }
+    .cursor { animation: blink 1.1s steps(1) infinite; }
+    @keyframes blink { 50% { opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) {
+      .in, .cursor { animation: none; }
+      .arch { animation: none; stroke-dashoffset: 0; }
+    }
+  </style>
+  <defs>
+    <clipPath id="card"><rect width="1200" height="300" rx="24"/></clipPath>
+  </defs>
+
+  <rect x=".5" y=".5" width="1199" height="299" rx="24" fill="#15171C" stroke="#262A33"/>
+
+  <g clip-path="url(#card)" fill="none" stroke-width="30">
+    <path d="M905 330 V205 A62 62 0 0 1 1029 205 V330 M1029 205 A62 62 0 0 1 1153 205 V330" stroke="#1F232A"/>
+    <path class="arch" d="M1029 330 V205 A62 62 0 0 1 1153 205 V330" stroke="#D7FF3F"/>
+  </g>
+
+  <g class="in">
+    <svg x="64" y="84" width="170" height="122" viewBox="21 45 214 154">
+      <path transform="translate(3 -33)" fill="#D7FF3F" d="M18 78 H42 V232 H18 Z M18 78 H38 A52 52 0 0 1 38 182 H18 Z M42 157.71 A28 28 0 0 0 42 102.29 Z M104 116 H128 V182 H104 Z M156 116 H180 V182 H156 Z M208 116 H232 V182 H208 Z M104 116 A38 38 0 0 1 180 116 H156 A14 14 0 0 0 128 116 Z M156 116 A38 38 0 0 1 232 116 H208 A14 14 0 0 0 180 116 Z"/>
+    </svg>
+  </g>
+
+  <line x1="272" y1="82" x2="272" y2="218" stroke="#262A33" stroke-width="2"/>
+
+  <g class="in in2">
+    <text x="304" y="152" fill="#F2F2EE" font-size="78" font-weight="800" letter-spacing="-1.5" textLength="392" lengthAdjust="spacingAndGlyphs">peter mina</text>
+    <rect class="cursor" x="710" y="96" width="14" height="60" rx="2" fill="#D7FF3F"/>
+  </g>
+
+  <g class="in in3">
+    <text x="306" y="202" fill="#8B8F98" font-size="23" textLength="540" lengthAdjust="spacing">code <tspan fill="#D7FF3F">·</tspan> volleyball <tspan fill="#D7FF3F">·</tspan> calisthenics <tspan fill="#D7FF3F">·</tspan> football <tspan fill="#D7FF3F">·</tspan> ideas</text>
+  </g>
+</svg>
