@@ -23,7 +23,7 @@ I build software from end to end: the database, the API, the web app and the pho
 
 - 🛠️ **Right now:** building a security management platform from end to end: a Django API, a Next.js web app and an Expo phone app, all on AWS.
 - 🧠 **AI on the side:** graph neural networks for drug-drug interactions, a Snake agent that teaches itself with Q-learning, and drone vision with YOLOv8.
-- 🏐 **Off the keyboard:** volleyball, calisthenics and football. I even built [an app to log my training](https://github.com/PeterMina/kholysthenics-app).
+- 🏐 **Off the keyboard:** the "all trades" part. I play volleyball and football, train calisthenics, and even built [an app to log my training](https://github.com/PeterMina/kholysthenics-app).
 - 🎥 **New:** a [YouTube channel](https://www.youtube.com/@thepetermina) about code, sport and ideas.
 
 ### what I work with
