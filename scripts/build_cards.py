@@ -108,23 +108,56 @@ def short_date(iso, with_year=False):
 
 
 CARD_W, CARD_H = 400, 196
+# The stats cards use the YouTube banner's look: Avenir Next, lowercase spaced labels,
+# and its row of arches. ARCH_R and ARCH_STROKE match the banner's arches as they show
+# on screen (the banner is drawn 1200 wide but shown about 846 wide, the cards 400 wide).
+CARD_FONT = "'Avenir Next', Avenir, " + SANS
+ARCH_GREY = "#1F232A"
+ARCH_R, ARCH_STROKE, ARCH_CY = 99, 14, 178
+ARCH_LEGS = (-167, 31, 229)  # left leg of each grey arch
+VOLT_ARCH_LEG = 328  # half an arch to the right of the grey ones, like on the banner
 
 
-def card_open(title):
+def arch(left, colour, extra=""):
+    """One arch: a leg up from below the card, a half circle, a leg back down."""
+    right = left + 2 * ARCH_R
+    return (
+        f'<path{extra} d="M{left} {CARD_H + 20} V{ARCH_CY} A{ARCH_R} {ARCH_R} 0 0 1 {right} {ARCH_CY} V{CARD_H + 20}" '
+        f'fill="none" stroke="{colour}" stroke-width="{ARCH_STROKE}"/>'
+    )
+
+
+def card_open(title, volt_arch=False):
     """Start a small stats card. Two of them sit side by side on a computer and stack on a phone."""
-    return [
+    out = [
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {CARD_W} {CARD_H}" width="{CARD_W}" height="{CARD_H}" role="img" aria-labelledby="t">',
         f'<title id="t">{title}</title>',
         "<style>",
-        f"text{{font-family:{SANS};font-variant-numeric:tabular-nums}}",
+        f"text{{font-family:{CARD_FONT};font-variant-numeric:tabular-nums}}",
         ".in{animation:in .8s cubic-bezier(.2,.8,.2,1) both}",
         "@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}",
         ".pulse{animation:pulse 1.6s ease-in-out infinite}",
         "@keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}",
-        "@media (prefers-reduced-motion:reduce){.in,.pulse{animation:none}}",
+        ".draw{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.6s .4s cubic-bezier(.6,0,.2,1) forwards}",
+        "@keyframes draw{to{stroke-dashoffset:0}}",
+        "@media (prefers-reduced-motion:reduce){.in,.pulse{animation:none}.draw{animation:none;stroke-dashoffset:0}}",
         "</style>",
-        f'<rect x=".5" y=".5" width="{CARD_W - 1}" height="{CARD_H - 1}" rx="16" fill="{INK}" stroke="{LINE}"/>',
+        f'<defs><clipPath id="card"><rect width="{CARD_W}" height="{CARD_H}" rx="16"/></clipPath></defs>',
+        f'<g clip-path="url(#card)"><rect width="{CARD_W}" height="{CARD_H}" fill="{INK}"/>',
     ]
+    out += [arch(left, ARCH_GREY) for left in ARCH_LEGS]
+    if volt_arch:
+        out.append(arch(VOLT_ARCH_LEG, VOLT, ' class="draw" pathLength="1"'))
+    out += [
+        "</g>",
+        f'<rect x=".5" y=".5" width="{CARD_W - 1}" height="{CARD_H - 1}" rx="16" fill="none" stroke="{LINE}"/>',
+    ]
+    return out
+
+
+def label(x, y, text):
+    """A small lowercase label, spaced out like the tagline on the banner."""
+    return f'<text x="{x}" y="{y}" fill="{PAPER}" fill-opacity=".82" font-size="13" font-weight="500" letter-spacing="1.4">{text}</text>'
 
 
 def stats_cards(weeks, every_day, created, today):
@@ -139,12 +172,16 @@ def stats_cards(weeks, every_day, created, today):
     def days_word(n):
         return "day" if n == 1 else "days"
 
-    total = card_open(f"{year_total:,} contributions in the last 12 months, {all_time:,} in total since {created.year}")
+    total = card_open(
+        f"{year_total:,} contributions in the last 12 months, {all_time:,} in total since {created.year}",
+        volt_arch=True,
+    )
     total += [
-        f'<rect x="30" y="50" width="4" height="78" rx="2" fill="{VOLT}"/>',
-        f'<g class="in"><text x="50" y="64" fill="{MUTED}" font-size="12" letter-spacing="1.6">CONTRIBUTIONS · LAST 12 MONTHS</text>',
-        f'<text x="48" y="126" fill="{VOLT}" font-size="62" font-weight="800">{year_total:,}</text>',
-        f'<text x="50" y="160" fill="{PAPER}" font-size="15">{all_time:,} in total since {created.year}</text></g>',
+        '<g class="in">',
+        label(32, 46, "contributions · last 12 months"),
+        f'<text x="29" y="112" fill="{VOLT}" font-size="62" font-weight="700">{year_total:,}</text>',
+        f'<text x="32" y="150" fill="{PAPER}" fill-opacity=".82" font-size="15" font-weight="500">{all_time:,} in total since {created.year}</text>',
+        "</g>",
         "</svg>",
     ]
 
@@ -161,16 +198,16 @@ def stats_cards(weeks, every_day, created, today):
         f"Current streak {current} {days_word(current)}, longest streak {longest} {days_word(longest)}, "
         f"best day {best_day['contributionCount']:,}, {active} active days"
     )
-    for i, (value, unit, label, note) in enumerate(tiles):
+    for i, (value, unit, name, note) in enumerate(tiles):
         x = 36 + (i % 2) * 182
         y = 32 + (i // 2) * 80
         streak_card.append(f'<g class="in" style="animation-delay:{0.15 + i * 0.12:.2f}s">')
-        streak_card.append(f'<text x="{x}" y="{y + 12}" fill="{MUTED}" font-size="12" letter-spacing="1.2">{label.upper()}</text>')
+        streak_card.append(label(x, y + 12, name))
         streak_card.append(
             f'<text x="{x}" y="{y + 44}" fill="{PAPER}" font-size="30" font-weight="700">{value}'
-            f'<tspan fill="{MUTED}" font-size="15" font-weight="500" dx="6">{unit}</tspan></text>'
+            f'<tspan fill-opacity=".6" font-size="15" font-weight="500" dx="6">{unit}</tspan></text>'
         )
-        streak_card.append(f'<text x="{x}" y="{y + 64}" fill="{MUTED}" font-size="12">{note}</text>')
+        streak_card.append(f'<text x="{x}" y="{y + 64}" fill="{PAPER}" fill-opacity=".6" font-size="12" font-weight="500">{note}</text>')
         if i == 0 and current:
             streak_card.append(f'<circle class="pulse" cx="{x - 13}" cy="{y + 8}" r="4" fill="{VOLT}"/>')
         streak_card.append("</g>")
