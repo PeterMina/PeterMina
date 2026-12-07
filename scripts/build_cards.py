@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Draw the contribution city and the stats card for a GitHub profile.
+"""Draw the stats cards and the night skyline for a GitHub profile.
 
 Usage:  python3 scripts/build_cards.py <github-login> <out-dir>
 Needs GITHUB_TOKEN in the environment (the GitHub Actions token is enough).
@@ -8,8 +8,8 @@ Standard library only, so the daily job installs nothing.
 
 import datetime as dt
 import json
-import math
 import os
+import random
 import sys
 import urllib.request
 from pathlib import Path
@@ -178,120 +178,90 @@ def stats_cards(weeks, every_day, created, today):
     return "\n".join(total), "\n".join(streak_card)
 
 
-# ---------------------------------------------------------------- city
+# ---------------------------------------------------------------- skyline
 
 
-def mix(a, b, t):
-    pa = [int(a[i:i + 2], 16) for i in (1, 3, 5)]
-    pb = [int(b[i:i + 2], 16) for i in (1, 3, 5)]
-    return "#" + "".join(f"{round(x + (y - x) * t):02X}" for x, y in zip(pa, pb))
-
-
-def shade(color, factor):
-    return mix("#000000", color, factor)
-
-
-LEVEL_MIX = {"FIRST_QUARTILE": 0.32, "SECOND_QUARTILE": 0.55, "THIRD_QUARTILE": 0.78, "FOURTH_QUARTILE": 1.0}
-
-CELL = 14.0
-FOOT = 0.74          # share of a cell the building covers
-WEEK = (CELL, CELL * 0.19)          # one step along the weeks, on screen
-WEEKDAY = (-CELL * 0.58, CELL * 0.50)  # one step along the days, on screen
-TALLEST = 96.0
-
-
-def city_svg(weeks, today):
-    days = []
-    for x, week in enumerate(weeks):
-        for day in week["contributionDays"]:
-            days.append((x, day["weekday"], day["contributionCount"], day["contributionLevel"], day["date"]))
-    year_total = sum(d[2] for d in days)
-    busy = sorted(d[2] for d in days if d[2] > 0) or [1]
-    cap = busy[min(len(busy) - 1, int(len(busy) * 0.95))]
-
-    def height(count):
-        if count == 0:
-            return 1.5
-        return 4 + TALLEST * min(1.0, count / cap) ** 0.65
-
-    def ground(gx, gy):
-        return (gx * WEEK[0] + gy * WEEKDAY[0], gx * WEEK[1] + gy * WEEKDAY[1])
-
-    # Find the drawing's edges so the card fits it exactly.
-    corners = [ground(gx, gy) for gx in (0, len(weeks)) for gy in (0, 7)]
-    min_x = min(p[0] for p in corners)
-    max_x = max(p[0] for p in corners)
-    min_y = min(p[1] for p in corners) - TALLEST - 6
-    max_y = max(p[1] for p in corners)
-    pad_x, pad_top, pad_bottom = 30, 30, 46
-    width = math.ceil(max_x - min_x + 2 * pad_x)
-    height_px = math.ceil(max_y - min_y + pad_top + pad_bottom)
-    ox, oy = pad_x - min_x, pad_top - min_y
-
-    def point(gx, gy, lift=0.0):
-        sx, sy = ground(gx, gy)
-        return f"{ox + sx:.1f},{oy + sy - lift:.1f}"
-
-    first = dt.date.fromisoformat(days[0][4])
-    last = dt.date.fromisoformat(days[-1][4])
-    out = [
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height_px}" width="{width}" height="{height_px}" role="img" aria-labelledby="t">',
-        f'<title id="t">{year_total:,} contributions from {short_date(first.isoformat(), True)} to {short_date(last.isoformat(), True)}, drawn as a city: one building per day</title>',
-        "<style>",
-        f"text{{font-family:{SANS}}}",
-        ".b{animation:rise .7s cubic-bezier(.2,.8,.2,1) both}",
-        "@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}",
-        ".pulse{animation:pulse 1.6s ease-in-out infinite}",
-        "@keyframes pulse{0%,100%{opacity:1}50%{opacity:.2}}",
-        "@media (prefers-reduced-motion:reduce){.b,.pulse{animation:none}}",
-    ]
-    out += [f".w{x}{{animation-delay:{0.2 + x * 0.035:.3f}s}}" for x in range(len(weeks))]
-    out.append("</style>")
-    out.append(f'<rect x=".5" y=".5" width="{width - 1}" height="{height_px - 1}" rx="16" fill="{INK}" stroke="{LINE}"/>')
-
-    # Title in the empty top-right corner, legend in the empty bottom-left corner.
-    out.append(f'<text x="{width - 30}" y="44" text-anchor="end" fill="{MUTED}" font-size="12" letter-spacing="1.6">ONE BUILDING PER DAY</text>')
-    out.append(f'<text x="{width - 30}" y="76" text-anchor="end" fill="{PAPER}" font-size="26" font-weight="700">my last 12 months, as a city</text>')
-    out.append(f'<text x="{width - 30}" y="100" text-anchor="end" fill="{MUTED}" font-size="13">{short_date(first.isoformat(), True)} to {short_date(last.isoformat(), True)}</text>')
-
-    lx, ly = 30, height_px - 26
-    out.append(f'<text x="{lx}" y="{ly}" fill="{MUTED}" font-size="12">less</text>')
-    swatches = ["#23272F"] + [mix(INK, VOLT, t) for t in LEVEL_MIX.values()]
-    for i, color in enumerate(swatches):
-        out.append(f'<rect x="{lx + 34 + i * 17}" y="{ly - 10}" width="12" height="12" rx="2" fill="{color}"/>')
-    out.append(f'<text x="{lx + 34 + len(swatches) * 17 + 4}" y="{ly}" fill="{MUTED}" font-size="12">more</text>')
-
-    # Month names along the front edge.
-    angle = math.degrees(math.atan2(WEEK[1], WEEK[0]))
-    seen = None
+def month_starts(weeks):
+    """(week index, short month name) for each week where a new month begins."""
+    seen, starts = None, []
     for x, week in enumerate(weeks):
         month = dt.date.fromisoformat(week["contributionDays"][0]["date"]).strftime("%b")
         if month != seen and x > 0:
-            sx, sy = ground(x, 7.9)
-            out.append(
-                f'<text x="{ox + sx:.1f}" y="{oy + sy + 12:.1f}" fill="{MUTED}" font-size="11" '
-                f'transform="rotate({angle:.1f} {ox + sx:.1f} {oy + sy + 12:.1f})">{month}</text>'
-            )
+            starts.append((x, month))
         seen = month
+    return starts
 
-    margin = (1 - FOOT) / 2
-    order = sorted(days, key=lambda d: d[0] * WEEK[1] + d[1] * WEEKDAY[1])
-    for x, y, count, level, date in order:
-        lift = height(count)
-        if count == 0:
-            top, front, right = "#23272F", "#1C1F25", "#191B21"
-        else:
-            top = mix(INK, VOLT, LEVEL_MIX[level])
-            front, right = shade(top, 0.70), shade(top, 0.52)
-        x0, y0, x1, y1 = x + margin, y + margin, x + margin + FOOT, y + margin + FOOT
-        out.append(f'<g class="b w{x}"><title>{count} on {short_date(date, True)}</title>')
-        out.append(f'<polygon fill="{front}" points="{point(x0, y1)} {point(x1, y1)} {point(x1, y1, lift)} {point(x0, y1, lift)}"/>')
-        out.append(f'<polygon fill="{right}" points="{point(x1, y0)} {point(x1, y1)} {point(x1, y1, lift)} {point(x1, y0, lift)}"/>')
-        out.append(f'<polygon fill="{top}" points="{point(x0, y0, lift)} {point(x1, y0, lift)} {point(x1, y1, lift)} {point(x0, y1, lift)}"/>')
+
+def skyline_svg(weeks):
+    """One building per week, seen from the street. Lit windows stand for the days with contributions."""
+    totals = [sum(d["contributionCount"] for d in w["contributionDays"]) for w in weeks]
+    active = [sum(1 for d in w["contributionDays"] if d["contributionCount"] > 0) for w in weeks]
+    year_total = sum(totals)
+    span = (f"{short_date(weeks[0]['contributionDays'][0]['date'], True)} to "
+            f"{short_date(weeks[-1]['contributionDays'][-1]['date'], True)}")
+    busy = sorted(t for t in totals if t > 0) or [1]
+    cap = busy[min(len(busy) - 1, int(len(busy) * 0.95))]
+
+    w, h = 860, 400
+    ground = h - 58
+    left, right = 30, w - 30
+    step = (right - left) / len(weeks)
+    width = step - 3.2
+    heights = [8 + 205 * min(1.0, t / cap) ** 0.6 if t else 6 for t in totals]
+    tallest = max(range(len(weeks)), key=lambda i: heights[i])
+    rng = random.Random(7)  # same stars and windows every night for the same data
+
+    out = [
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" role="img" aria-labelledby="t">',
+        f'<title id="t">{year_total:,} contributions from {span}, drawn as a night skyline: one building per week</title>',
+        "<style>",
+        f"text{{font-family:{SANS}}}",
+        ".bd{animation:up .8s cubic-bezier(.2,.8,.2,1) both}",
+        "@keyframes up{from{transform:translateY(30px);opacity:0}to{transform:none;opacity:1}}",
+        ".tw{animation:tw 2.4s ease-in-out infinite}",
+        "@keyframes tw{0%,100%{opacity:1}50%{opacity:.15}}",
+        ".st{animation:st 3s ease-in-out infinite}",
+        "@keyframes st{0%,100%{opacity:.9}50%{opacity:.2}}",
+        ".bl{animation:bl 1.2s steps(1) infinite}",
+        "@keyframes bl{50%{opacity:0}}",
+        "@media (prefers-reduced-motion:reduce){*{animation:none!important}}",
+        "</style>",
+        f'<rect x=".5" y=".5" width="{w - 1}" height="{h - 1}" rx="16" fill="{INK}" stroke="{LINE}"/>',
+        f'<text x="30" y="44" fill="{MUTED}" font-size="12" letter-spacing="1.6">ONE BUILDING PER WEEK · LIT WINDOWS = BUSY DAYS</text>',
+        f'<text x="30" y="76" fill="{PAPER}" font-size="26" font-weight="700">my last 12 months, as a skyline</text>',
+        f'<text x="30" y="100" fill="{MUTED}" font-size="13">{span}</text>',
+    ]
+    for _ in range(46):
+        sx, sy = rng.uniform(40, w - 40), rng.uniform(118, 250)
+        r = rng.choice([0.8, 0.8, 1.1, 1.4])
+        out.append(f'<circle class="st" style="animation-delay:{rng.uniform(0, 3):.2f}s" cx="{sx:.1f}" cy="{sy:.1f}" r="{r}" fill="{PAPER}"/>')
+    out.append(f'<circle cx="{w - 72}" cy="58" r="18" fill="{VOLT}"/><circle cx="{w - 63}" cy="51" r="16" fill="{INK}"/>')
+
+    for i in range(len(weeks)):
+        x = left + i * step
+        top = ground - heights[i]
+        out.append(f'<g class="bd" style="animation-delay:{0.15 + i * 0.025:.3f}s">')
+        out.append(f'<rect x="{x:.1f}" y="{top:.1f}" width="{width:.1f}" height="{heights[i]:.1f}" fill="#1D2129"/>')
+        out.append(f'<rect x="{x:.1f}" y="{top:.1f}" width="{width:.1f}" height="2" fill="#2B303A"/>')
+        lit_share = active[i] / 7
+        row_y = top + 6
+        while row_y < ground - 6:
+            for cx in (x + 2.6, x + width - 4.6):
+                if rng.random() < lit_share * 0.85:
+                    twinkle = rng.random() < 0.05
+                    attrs = f' class="tw" style="animation-delay:{rng.uniform(0, 2.4):.2f}s"' if twinkle else ""
+                    out.append(f'<rect{attrs} x="{cx:.1f}" y="{row_y:.1f}" width="2" height="3" fill="{VOLT}" opacity="{0.55 + 0.45 * lit_share:.2f}"/>')
+            row_y += 6.5
+        if i == tallest:
+            mid = x + width / 2
+            out.append(f'<line x1="{mid:.1f}" y1="{top:.1f}" x2="{mid:.1f}" y2="{top - 16:.1f}" stroke="#2B303A" stroke-width="1.5"/>')
+            out.append(f'<circle class="bl" cx="{mid:.1f}" cy="{top - 17:.1f}" r="2.6" fill="{VOLT}"/>')
         out.append("</g>")
-        if date == last.isoformat():
-            cx, cy = ground(x + 0.5, y + 0.5)
-            out.append(f'<circle class="pulse" cx="{ox + cx:.1f}" cy="{oy + cy - lift - 9:.1f}" r="3.5" fill="{VOLT}"/>')
+
+    out.append(f'<line x1="22" y1="{ground}" x2="{w - 22}" y2="{ground}" stroke="{LINE}" stroke-width="2"/>')
+    for x, month in month_starts(weeks):
+        out.append(f'<text x="{left + x * step:.1f}" y="{ground + 22}" fill="{MUTED}" font-size="11">{month}</text>')
+    out.append(f'<text x="{w - 30}" y="{h - 18}" text-anchor="end" fill="{MUTED}" font-size="12">{year_total:,} contributions</text>')
     out.append("</svg>")
     return "\n".join(out)
 
@@ -309,8 +279,8 @@ def main():
     total, streak_card = stats_cards(weeks, every_day, created, today)
     (out_dir / "stats-total.svg").write_text(total)
     (out_dir / "stats-streaks.svg").write_text(streak_card)
-    (out_dir / "city.svg").write_text(city_svg(weeks, today))
-    print(f"Wrote stats-total.svg, stats-streaks.svg and city.svg to {out_dir}")
+    (out_dir / "skyline.svg").write_text(skyline_svg(weeks))
+    print(f"Wrote stats-total.svg, stats-streaks.svg and skyline.svg to {out_dir}")
 
 
 if __name__ == "__main__":

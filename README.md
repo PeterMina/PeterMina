@@ -39,7 +39,7 @@ I build software from end to end: the database, the API, the web app and the pho
   <img src="https://raw.githubusercontent.com/PeterMina/PeterMina/output/stats-streaks.svg" width="400" alt="My streaks, best day and active days" />
 </p>
 
-<img src="https://raw.githubusercontent.com/PeterMina/PeterMina/output/city.svg" width="100%" alt="My contributions drawn as a 3D city, one building per day" />
+<img src="https://raw.githubusercontent.com/PeterMina/PeterMina/output/skyline.svg" width="100%" alt="My contributions drawn as a night skyline: one building per week, lit windows for busy days" />
 
 <sub>These cards are drawn by <a href="scripts/build_cards.py">my own script</a> every night, in my colors.</sub>
 
