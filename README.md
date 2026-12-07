@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/banner.svg" width="100%" alt="peter mina: code, volleyball, calisthenics, football, ideas" />
+<img src="assets/banner.svg" width="100%" alt="peter mina: jack of all trades, master of some" />
 
 <br/>
 
