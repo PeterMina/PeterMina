@@ -89,6 +89,7 @@ It started with a game: [an agent that taught itself to play Snake](https://gith
 
 [![YouTube](assets/badges/youtube.svg)](https://www.youtube.com/@thepetermina)
 [![Website](assets/badges/website.svg)](https://petermina.github.io)
+[![LinkedIn](assets/badges/linkedin.svg)](https://www.linkedin.com/in/peter-mina-44120320a/)
 
 <br/>
 <img src="assets/pm.svg" width="40" alt="pm" />
