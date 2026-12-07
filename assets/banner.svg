@@ -1,15 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="1200" height="300" role="img" aria-labelledby="t">
-  <title id="t">peter mina: jack of all trades, master of some</title>
+  <title id="t">peter mina: jack of all trades, master of none (crossed out) some</title>
   <style>
     .tag { font-family: 'Avenir Next', Avenir, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif; }
     .in { animation: in .9s cubic-bezier(.2,.8,.2,1) both; }
     .in2 { animation-delay: .25s; }
     @keyframes in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
     .arch { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 1.6s .5s cubic-bezier(.6,0,.2,1) forwards; }
+    .strike { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw .5s 1.2s cubic-bezier(.6,0,.2,1) forwards; }
     @keyframes draw { to { stroke-dashoffset: 0; } }
     @media (prefers-reduced-motion: reduce) {
       .in { animation: none; }
-      .arch { animation: none; stroke-dashoffset: 0; }
+      .arch, .strike { animation: none; stroke-dashoffset: 0; }
     }
   </style>
   <defs>
@@ -32,7 +33,7 @@
       <path class="arch" pathLength="1" d="M2100 1440 V980 A300 300 0 0 1 2700 980 V1440" fill="none" stroke="#D7FF3F" stroke-width="44"/>
 
       <g class="in">
-        <svg x="832.5" y="549" width="895" height="250" viewBox="0 0 916 256">
+        <svg x="832.5" y="542.5" width="895" height="250" viewBox="0 0 916 256">
           <g fill="none" stroke-width="24">
             <path stroke="#D7FF3F" d="M36 78 V232 M36 90 H44 A40 40 0 0 1 44 170 H36"/>
             <path stroke="#F2F2EE" d="M124 130 H204 A40 40 0 1 0 196.77 152.94"/>
@@ -48,7 +49,14 @@
         </svg>
       </g>
 
-      <text class="tag in in2" x="843.1" y="873" fill="#F2F2EE" fill-opacity=".82" font-size="48" font-weight="500" textLength="869.7" lengthAdjust="spacing">jack of all trades. master of some.</text>
+      <!-- Banner v3 line: "jack of all trades, master of none some." with "none" crossed out in volt. Positions measured from the YouTube banner. -->
+      <g class="tag in in2" font-size="58" font-weight="500">
+        <text x="681.25" y="876.5" fill="#F2F2EE" fill-opacity=".82" textLength="823.2" lengthAdjust="spacing">jack of all trades, master of</text>
+        <text x="1526.95" y="876.5" fill="#9DA0A7" textLength="148.14" lengthAdjust="spacing">none</text>
+        <text x="1697.59" y="876.5" fill="#D7FF3F" font-weight="600" textLength="158.05" lengthAdjust="spacing">some</text>
+        <text x="1859.64" y="876.5" fill="#F2F2EE" fill-opacity=".82">.</text>
+      </g>
+      <path class="strike" pathLength="1" d="M1521.95 868 H1683.09" fill="none" stroke="#D7FF3F" stroke-width="5"/>
     </g>
   </g>
 
