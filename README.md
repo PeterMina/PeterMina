@@ -5,8 +5,8 @@
 <br/>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=22&duration=3000&pause=900&color=D7FF3F&center=true&vCenter=true&width=720&lines=Full-stack+engineer;Django+%C2%B7+Next.js+%C2%B7+React+Native;I+ship+web+and+phone+apps+to+production;AI+on+the+side%3A+PyTorch%2C+GNNs%2C+RL;Off+the+keyboard%3A+volleyball%2C+calisthenics%2C+football" />
-  <img alt="Full-stack engineer. Django, Next.js, React Native. I ship web and phone apps to production." src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=22&duration=3000&pause=900&color=15171C&center=true&vCenter=true&width=720&lines=Full-stack+engineer;Django+%C2%B7+Next.js+%C2%B7+React+Native;I+ship+web+and+phone+apps+to+production;AI+on+the+side%3A+PyTorch%2C+GNNs%2C+RL;Off+the+keyboard%3A+volleyball%2C+calisthenics%2C+football" />
+  <source media="(prefers-color-scheme: dark)" srcset="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=22&duration=3000&pause=900&color=D7FF3F&center=true&vCenter=true&width=720&lines=Jack+of+all+trades.+Master+of+some.;Full-stack+engineer%3A+Django+%C2%B7+Next.js+%C2%B7+React+Native;I+ship+web+and+phone+apps+to+production;AI+on+the+side%3A+PyTorch%2C+GNNs%2C+RL;Off+the+keyboard%3A+volleyball%2C+calisthenics%2C+football" />
+  <img alt="Jack of all trades. Master of some. Full-stack engineer: Django, Next.js, React Native. I ship web and phone apps to production." src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=22&duration=3000&pause=900&color=15171C&center=true&vCenter=true&width=720&lines=Jack+of+all+trades.+Master+of+some.;Full-stack+engineer%3A+Django+%C2%B7+Next.js+%C2%B7+React+Native;I+ship+web+and+phone+apps+to+production;AI+on+the+side%3A+PyTorch%2C+GNNs%2C+RL;Off+the+keyboard%3A+volleyball%2C+calisthenics%2C+football" />
 </picture>
 
 <br/>
