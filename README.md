@@ -41,7 +41,7 @@ I build software from end to end: the database, the API, the web app and the pho
 
 <img src="https://raw.githubusercontent.com/PeterMina/PeterMina/output/city.svg" width="100%" alt="My contributions drawn as a 3D city, one building per day" />
 
-<sub>Both cards are drawn by <a href="scripts/build_cards.py">my own script</a> every night, in my colors.</sub>
+<sub>These cards are drawn by <a href="scripts/build_cards.py">my own script</a> every night, in my colors.</sub>
 
 ### things I built
 
