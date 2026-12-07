@@ -5,8 +5,8 @@
 <br/>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=22&duration=3000&pause=900&color=D7FF3F&center=true&vCenter=true&width=720&lines=Jack+of+all+trades.+Master+of+some.;Full-stack+engineer%3A+Django+%C2%B7+Next.js+%C2%B7+React+Native;I+ship+web+and+phone+apps+to+production;AI+on+the+side%3A+PyTorch%2C+GNNs%2C+RL;Off+the+keyboard%3A+volleyball%2C+calisthenics%2C+football" />
-  <img alt="Jack of all trades. Master of some. Full-stack engineer: Django, Next.js, React Native. I ship web and phone apps to production." src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=22&duration=3000&pause=900&color=15171C&center=true&vCenter=true&width=720&lines=Jack+of+all+trades.+Master+of+some.;Full-stack+engineer%3A+Django+%C2%B7+Next.js+%C2%B7+React+Native;I+ship+web+and+phone+apps+to+production;AI+on+the+side%3A+PyTorch%2C+GNNs%2C+RL;Off+the+keyboard%3A+volleyball%2C+calisthenics%2C+football" />
+  <source media="(prefers-color-scheme: dark)" srcset="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=22&duration=3000&pause=900&color=D7FF3F&center=true&vCenter=true&width=720&lines=Jack+of+all+trades.+Master+of+some.;Software+Developer;AI+Developer;Web+and+phone+apps%2C+from+idea+to+launch;Off+the+keyboard%3A+volleyball%2C+calisthenics%2C+football" />
+  <img alt="Jack of all trades. Master of some. Software developer. AI developer. Web and phone apps, from idea to launch." src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=22&duration=3000&pause=900&color=15171C&center=true&vCenter=true&width=720&lines=Jack+of+all+trades.+Master+of+some.;Software+Developer;AI+Developer;Web+and+phone+apps%2C+from+idea+to+launch;Off+the+keyboard%3A+volleyball%2C+calisthenics%2C+football" />
 </picture>
 
 <br/>
@@ -19,10 +19,10 @@
 
 ### hey, I'm Peter
 
-I build software from end to end: the database, the API, the web app and the phone app. Then I ship it to production and keep it running.
+I'm a software developer and an AI developer. I like taking an idea all the way to something people can use: a web app, a phone app or an AI model.
 
-- 🛠️ **Right now:** building a security management platform from end to end: a Django API, a Next.js web app and an Expo phone app, all on AWS.
-- 🧠 **AI on the side:** graph neural networks for drug-drug interactions, a Snake agent that teaches itself with Q-learning, and drone vision with YOLOv8.
+- 🛠️ **Software:** web and phone apps, from the database to the screen, shipped to production.
+- 🧠 **AI:** models that see, predict and learn: computer vision, deep learning and reinforcement learning.
 - 🏐 **Off the keyboard:** the "all trades" part. I play volleyball and football, train calisthenics, and even built [an app to log my training](https://github.com/PeterMina/kholysthenics-app).
 - 🎥 **New:** a [YouTube channel](https://www.youtube.com/@thepetermina) about code, sport and ideas.
 
