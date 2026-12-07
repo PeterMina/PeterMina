@@ -34,39 +34,39 @@ It started with a game: [an agent that taught itself to play Snake](https://gith
 
 **Languages**
 
-![Python](https://img.shields.io/badge/Python-15171C?style=for-the-badge&logo=python&logoColor=D7FF3F)
-![TypeScript](https://img.shields.io/badge/TypeScript-15171C?style=for-the-badge&logo=typescript&logoColor=D7FF3F)
-![JavaScript](https://img.shields.io/badge/JavaScript-15171C?style=for-the-badge&logo=javascript&logoColor=D7FF3F)
+![Python](assets/badges/python.svg)
+![TypeScript](assets/badges/typescript.svg)
+![JavaScript](assets/badges/javascript.svg)
 
 **Backend & APIs**
 
-![Django](https://img.shields.io/badge/Django-15171C?style=for-the-badge&logo=django&logoColor=D7FF3F)
-![Node.js](https://img.shields.io/badge/Node.js-15171C?style=for-the-badge&logo=nodedotjs&logoColor=D7FF3F)
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-15171C?style=for-the-badge&logo=postgresql&logoColor=D7FF3F)
-![Redis](https://img.shields.io/badge/Redis-15171C?style=for-the-badge&logo=redis&logoColor=D7FF3F)
+![Django](assets/badges/django.svg)
+![Node.js](assets/badges/nodejs.svg)
+![PostgreSQL](assets/badges/postgresql.svg)
+![Redis](assets/badges/redis.svg)
 
 **Frontend & Mobile**
 
-![React](https://img.shields.io/badge/React-15171C?style=for-the-badge&logo=react&logoColor=D7FF3F)
-![Next.js](https://img.shields.io/badge/Next.js-15171C?style=for-the-badge&logo=nextdotjs&logoColor=D7FF3F)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-15171C?style=for-the-badge&logo=tailwindcss&logoColor=D7FF3F)
-![React Native](https://img.shields.io/badge/React_Native-15171C?style=for-the-badge&logo=react&logoColor=D7FF3F)
-![Expo](https://img.shields.io/badge/Expo-15171C?style=for-the-badge&logo=expo&logoColor=D7FF3F)
+![React](assets/badges/react.svg)
+![Next.js](assets/badges/nextjs.svg)
+![Tailwind CSS](assets/badges/tailwind-css.svg)
+![React Native](assets/badges/react-native.svg)
+![Expo](assets/badges/expo.svg)
 
 **DevOps & Tools**
 
-![Docker](https://img.shields.io/badge/Docker-15171C?style=for-the-badge&logo=docker&logoColor=D7FF3F)
-![AWS](https://img.shields.io/badge/AWS-15171C?style=for-the-badge)
-![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-15171C?style=for-the-badge&logo=githubactions&logoColor=D7FF3F)
-![Bun](https://img.shields.io/badge/Bun-15171C?style=for-the-badge&logo=bun&logoColor=D7FF3F)
-![Linux](https://img.shields.io/badge/Linux-15171C?style=for-the-badge&logo=linux&logoColor=D7FF3F)
-![Git](https://img.shields.io/badge/Git-15171C?style=for-the-badge&logo=git&logoColor=D7FF3F)
+![Docker](assets/badges/docker.svg)
+![AWS](assets/badges/aws.svg)
+![GitHub Actions](assets/badges/github-actions.svg)
+![Bun](assets/badges/bun.svg)
+![Linux](assets/badges/linux.svg)
+![Git](assets/badges/git.svg)
 
 **AI & Data**
 
-![PyTorch](https://img.shields.io/badge/PyTorch-15171C?style=for-the-badge&logo=pytorch&logoColor=D7FF3F)
-![OpenCV](https://img.shields.io/badge/OpenCV-15171C?style=for-the-badge&logo=opencv&logoColor=D7FF3F)
-![scikit-learn](https://img.shields.io/badge/scikit--learn-15171C?style=for-the-badge&logo=scikitlearn&logoColor=D7FF3F)
+![PyTorch](assets/badges/pytorch.svg)
+![OpenCV](assets/badges/opencv.svg)
+![scikit-learn](assets/badges/scikit-learn.svg)
 
 ---
 
@@ -87,8 +87,8 @@ It started with a game: [an agent that taught itself to play Snake](https://gith
 
 ### Let's connect
 
-[![YouTube](https://img.shields.io/badge/YouTube-%40thepetermina-D7FF3F?style=for-the-badge&logo=youtube&logoColor=D7FF3F&labelColor=15171C)](https://www.youtube.com/@thepetermina)
-[![Website](https://img.shields.io/badge/Website-petermina.github.io-D7FF3F?style=for-the-badge&logo=googlechrome&logoColor=D7FF3F&labelColor=15171C)](https://petermina.github.io)
+[![YouTube](assets/badges/youtube.svg)](https://www.youtube.com/@thepetermina)
+[![Website](assets/badges/website.svg)](https://petermina.github.io)
 
 <br/>
 <img src="assets/pm.svg" width="40" alt="pm" />
