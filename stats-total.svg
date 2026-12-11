@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 196" width="400" height="196" role="img" aria-labelledby="t">
+<title id="t">14,794 contributions in the last 12 months, 14,879 in total since 2022</title>
+<style>
+text{font-family:'Avenir Next', Avenir, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif;font-variant-numeric:tabular-nums}
+.in{animation:in .8s cubic-bezier(.2,.8,.2,1) both}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.pulse{animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
+.draw{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.6s .4s cubic-bezier(.6,0,.2,1) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){.in,.pulse{animation:none}.draw{animation:none;stroke-dashoffset:0}}
+</style>
+<defs><clipPath id="card"><rect width="400" height="196" rx="16"/></clipPath></defs>
+<g clip-path="url(#card)"><rect width="400" height="196" fill="#15171C"/>
+<path d="M-167 216 V178 A99 99 0 0 1 31 178 V216" fill="none" stroke="#1F232A" stroke-width="14"/>
+<path d="M31 216 V178 A99 99 0 0 1 229 178 V216" fill="none" stroke="#1F232A" stroke-width="14"/>
+<path d="M229 216 V178 A99 99 0 0 1 427 178 V216" fill="none" stroke="#1F232A" stroke-width="14"/>
+<path class="draw" pathLength="1" d="M328 216 V178 A99 99 0 0 1 526 178 V216" fill="none" stroke="#D7FF3F" stroke-width="14"/>
+</g>
+<rect x=".5" y=".5" width="399" height="195" rx="16" fill="none" stroke="#262A33"/>
+<g class="in">
+<text x="32" y="46" fill="#F2F2EE" fill-opacity=".82" font-size="13" font-weight="500" letter-spacing="1.4">contributions · last 12 months</text>
+<text x="29" y="112" fill="#D7FF3F" font-size="62" font-weight="700">14,794</text>
+<text x="32" y="150" fill="#F2F2EE" fill-opacity=".82" font-size="15" font-weight="500">14,879 in total since 2022</text>
+</g>
+</svg>
